@@ -1,0 +1,22 @@
+{
+  "text": "Metformin 500 din mein do baar chalu rakhiye. Ecosprin band kar do.",
+  "expected": {
+    "meds": [
+      {
+        "name": "metformin",
+        "action": "continue",
+        "strength_values": [
+          500
+        ],
+        "times_per_day": 2
+      },
+      {
+        "name": "ecosprin",
+        "action": "stop",
+        "strength_values": [],
+        "times_per_day": null
+      }
+    ],
+    "follow_up_days": null
+  }
+}

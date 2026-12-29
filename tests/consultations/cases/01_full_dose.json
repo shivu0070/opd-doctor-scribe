@@ -1,0 +1,19 @@
+{
+  "text": "Bukhar do din se. Dolo 650 ek goli din mein teen baar khane ke baad paanch din. Teen din baad dikhana.",
+  "expected": {
+    "meds": [
+      {
+        "name": "dolo",
+        "action": "start",
+        "strength_values": [
+          650
+        ],
+        "dose_qty": 1,
+        "times_per_day": 3,
+        "food": "after",
+        "duration_days": 5
+      }
+    ],
+    "follow_up_days": 3
+  }
+}

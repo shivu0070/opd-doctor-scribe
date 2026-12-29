@@ -1,0 +1,18 @@
+{
+  "text": "Bachcha paanch saal ka hai, vajan 18 kilo. Calpol syrup 5 ml din mein teen baar teen din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "calpol",
+        "dose_qty": 5,
+        "times_per_day": 3,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null,
+    "age": 5,
+    "red": [
+      "strength"
+    ]
+  }
+}

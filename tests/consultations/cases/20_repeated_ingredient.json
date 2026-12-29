@@ -1,0 +1,26 @@
+{
+  "text": "Dolo 650 ek goli din mein teen baar teen din aur Calpol 500 ek goli raat ko do din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "dolo",
+        "strength_values": [
+          650
+        ],
+        "dose_qty": 1,
+        "times_per_day": 3,
+        "duration_days": 3
+      },
+      {
+        "name": "calpol",
+        "strength_values": [
+          500
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 2
+      }
+    ],
+    "follow_up_days": null
+  }
+}

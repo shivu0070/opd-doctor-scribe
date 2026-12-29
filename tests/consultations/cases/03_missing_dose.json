@@ -1,0 +1,21 @@
+{
+  "text": "Azithromycin de do.",
+  "expected": {
+    "meds": [
+      {
+        "name": "azithromycin",
+        "action": "start",
+        "strength_values": [],
+        "dose_qty": null,
+        "times_per_day": null,
+        "duration_days": null
+      }
+    ],
+    "follow_up_days": null,
+    "red": [
+      "dose",
+      "frequency",
+      "strength"
+    ]
+  }
+}

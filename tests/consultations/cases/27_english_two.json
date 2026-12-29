@@ -1,0 +1,28 @@
+{
+  "text": "Acute gastritis. Pantoprazole 40 mg one before breakfast for two weeks, and Domperidone 10 mg one tablet three times a day before meals for five days.",
+  "expected": {
+    "meds": [
+      {
+        "name": "pantoprazole",
+        "strength_values": [
+          40
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 14,
+        "food": "before"
+      },
+      {
+        "name": "domperidone",
+        "strength_values": [
+          10
+        ],
+        "dose_qty": 1,
+        "times_per_day": 3,
+        "duration_days": 5,
+        "food": "before"
+      }
+    ],
+    "follow_up_days": null
+  }
+}

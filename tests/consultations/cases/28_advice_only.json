@@ -1,0 +1,7 @@
+{
+  "text": "Aaram karo, paani zyada piyo. Dawai ki zarurat nahi. Teen din baad aana agar theek na ho.",
+  "expected": {
+    "meds": [],
+    "follow_up_days": 3
+  }
+}

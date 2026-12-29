@@ -1,0 +1,59 @@
+{
+  "text": "Age 8. Viral fever, my usual.",
+  "usuals": [
+    {
+      "id": "u1",
+      "name": "Viral fever",
+      "age_min": 12,
+      "age_max": 60,
+      "follow_up_days": 3,
+      "meds": [
+        {
+          "line_id": "1",
+          "name": "Paracetamol",
+          "strength_values": [
+            650
+          ],
+          "dose_qty": 1,
+          "times_per_day": 3,
+          "duration_days": 3
+        },
+        {
+          "line_id": "2",
+          "name": "Cough syrup",
+          "dose_qty": 10,
+          "dose_unit": "ml",
+          "times_per_day": 3,
+          "duration_days": 3
+        },
+        {
+          "line_id": "3",
+          "name": "Cetirizine",
+          "strength_values": [
+            10
+          ],
+          "dose_qty": 1,
+          "times_per_day": 1,
+          "duration_days": 3
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "meds": [
+      {
+        "name": "paracetamol"
+      },
+      {
+        "name": "cough"
+      },
+      {
+        "name": "cetirizine"
+      }
+    ],
+    "follow_up_days": 3,
+    "red": [
+      "usual_age"
+    ]
+  }
+}

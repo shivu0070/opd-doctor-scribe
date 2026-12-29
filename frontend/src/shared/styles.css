@@ -1,0 +1,84 @@
+:root {
+  --ink: #17262b; --muted: #5d7078; --line: #dbe5e7; --page: #f2f6f7; --card: #fff;
+  --brand: #0f766e; --brand-dark: #0b5952; --brand-soft: #e3f3f1;
+  --red: #b42318; --red-soft: #fdecea; --amber: #a15c00; --amber-soft: #fff5e0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5; color: var(--ink); background: var(--page); color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.topbar { display: flex; gap: 0.75rem; align-items: center; padding: 0.9rem 1rem; background: var(--brand); color: #fff; }
+.topbar h1 { margin: 0; font-size: 1.15rem; }
+.topbar p { margin: 0; font-size: 0.85rem; opacity: 0.85; }
+.logo { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 10px; background: #fff; color: var(--brand); font-size: 1.4rem; font-weight: 700; }
+main { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+h2 { margin: 0 0 0.6rem; font-size: 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgb(23 38 43 / 6%); }
+.demo { margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--amber); text-align: center; }
+.error { background: var(--red-soft); color: var(--red); padding: 0.75rem 1rem; border-radius: 10px; }
+.hint { margin: 0.25rem 0 0.75rem; font-size: 0.82rem; color: var(--muted); }
+.heard { margin: 0; font-size: 1.05rem; }
+.unused { text-decoration: underline wavy var(--amber); text-underline-offset: 4px; }
+
+input, select, textarea { width: 100%; min-width: 0; font: inherit; font-size: 1rem; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.6rem; }
+textarea { resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #5eb8b0; outline-offset: 1px; }
+button { font: inherit; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--brand-dark); padding: 0.5rem 0.9rem; font-weight: 600; }
+button:hover:not(:disabled) { background: var(--brand-soft); }
+button.primary { background: var(--brand); border-color: var(--brand); color: #fff; padding: 0.7rem 1.2rem; }
+button.primary:hover:not(:disabled) { background: var(--brand-dark); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.block { width: 100%; margin-top: 0.75rem; }
+button.ghost { border: none; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+button.chip { border-radius: 999px; padding: 0.2rem 0.75rem; font-weight: 500; }
+
+.med { border: 1px solid var(--line); border-left: 5px solid var(--brand); border-radius: 10px; padding: 0.75rem; margin-bottom: 0.75rem; }
+.med.red { border-left-color: var(--red); }
+.med.yellow { border-left-color: #d99000; }
+.med header { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.med-name { flex: 1 1 10rem; font-weight: 700; }
+.med header select { width: auto; }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.6rem; margin-top: 0.75rem; }
+.notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; margin-top: 0.75rem; }
+.field { display: flex; flex-direction: column; gap: 0.15rem; }
+.field > span { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.field small { font-size: 0.75rem; color: var(--muted); }
+.field.wide { grid-column: 1 / -1; }
+.field.has-red input { border-color: var(--red); background: var(--red-soft); }
+.field.has-yellow input { border-color: #d99000; background: var(--amber-soft); }
+.check { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.6rem; font-size: 0.9rem; }
+.check input { width: auto; }
+.flags { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+.flag { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.35rem; padding: 0.3rem 0.65rem; border-radius: 8px; font-size: 0.9rem; }
+.flag.red { background: var(--red-soft); color: var(--red); }
+.flag.yellow { background: var(--amber-soft); color: var(--amber); }
+.flag.done { background: var(--page); color: var(--muted); }
+.flag button { flex: none; padding: 0.15rem 0.6rem; font-size: 0.82rem; }
+
+.actionbar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0.75rem 1rem; box-shadow: 0 -4px 16px rgb(23 38 43 / 10%); }
+.actionbar small { display: block; font-size: 0.75rem; color: var(--muted); }
+.bad { color: var(--red); }
+
+@media (max-width: 480px) {
+  .med-name { flex-basis: 100%; }
+  .med header select { flex: 1; }
+  .fields { grid-template-columns: 1fr 1fr; }
+}
+
+summary { cursor: pointer; font-weight: 700; }
+.usuals { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.usuals li, .leftout { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; border-top: 1px solid var(--line); padding: 0.5rem 0; }
+.usuals small { display: block; color: var(--muted); }
+.banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; background: var(--brand-soft); border-radius: 12px; padding: 0.7rem 1rem; }
+.origin { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.tag { display: inline-block; background: var(--brand-soft); color: var(--brand-dark); border-radius: 999px; padding: 0 0.6rem; font-weight: 600; }
+.field.today > span b { color: var(--brand); }
+.field.today input, .field.today select { border: 2px solid var(--brand); background: var(--brand-soft); }
+.recorder { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+.recorder p { flex-basis: 100%; margin: 0; }
+button.mic { flex: 1; background: var(--brand-soft); border-color: var(--brand); padding: 0.8rem; font-size: 1.05rem; }
+button.mic.live { background: var(--red); border-color: var(--red); color: #fff; }
+.playable { cursor: pointer; }
+.playable:hover { background: var(--brand-soft); }
+button.play { padding: 0 0.45rem; margin-left: 0.35rem; font-size: 0.7rem; }

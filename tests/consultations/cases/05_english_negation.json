@@ -1,0 +1,21 @@
+{
+  "text": "No antibiotics needed. Cetirizine 10 mg at night for five days.",
+  "expected": {
+    "meds": [
+      {
+        "name": "antibiotic",
+        "action": "avoid"
+      },
+      {
+        "name": "cetirizine",
+        "action": "start",
+        "strength_values": [
+          10
+        ],
+        "times_per_day": 1,
+        "duration_days": 5
+      }
+    ],
+    "follow_up_days": null
+  }
+}

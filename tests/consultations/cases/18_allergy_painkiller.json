@@ -1,0 +1,17 @@
+{
+  "text": "Allergic to ibuprofen. Combiflam one tablet twice a day for three days.",
+  "expected": {
+    "meds": [
+      {
+        "name": "combiflam",
+        "dose_qty": 1,
+        "times_per_day": 2,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null,
+    "red": [
+      "allergy"
+    ]
+  }
+}

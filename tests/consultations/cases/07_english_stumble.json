@@ -1,0 +1,19 @@
+{
+  "text": "So, the patient needs a medicine for fever. He has slight fever, so give him paracetamol 500 mg two times a day for seven time for seven days.",
+  "expected": {
+    "meds": [
+      {
+        "name": "paracetamol",
+        "action": "start",
+        "strength_values": [
+          500
+        ],
+        "dose_qty": 1,
+        "times_per_day": 2,
+        "duration_days": 7,
+        "other_at": []
+      }
+    ],
+    "follow_up_days": null
+  }
+}

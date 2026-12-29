@@ -1,0 +1,17 @@
+{
+  "text": "Metformin 500 ek goli din mein ek baar, sorry, do baar, ek mahina.",
+  "expected": {
+    "meds": [
+      {
+        "name": "metformin",
+        "strength_values": [
+          500
+        ],
+        "dose_qty": 1,
+        "times_per_day": 2,
+        "duration_days": 30
+      }
+    ],
+    "follow_up_days": null
+  }
+}

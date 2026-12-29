@@ -1,0 +1,21 @@
+{
+  "text": "Amlodipine band kar do. Telmisartan 40 ek goli subah ek mahina. Pandrah din baad aana.",
+  "expected": {
+    "meds": [
+      {
+        "name": "amlodipine",
+        "action": "stop"
+      },
+      {
+        "name": "telmisartan",
+        "strength_values": [
+          40
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 30
+      }
+    ],
+    "follow_up_days": 15
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "text": "Haan bataiye kya hua. Sir teen din se gala kharab hai, khana nigalne mein dard. Accha muh kholiye. Tonsil thoda laal hai. Bukhar bhi tha? Haan kal raat ko tha. Theek hai, ghabrane ki baat nahi. Azithromycin 500 ek goli din mein ek baar teen din. Garam paani se garare karna, thanda mat peena. Aur sir office ja sakte hain? Haan ja sakte ho. Paanch din baad dikha dena.",
+  "expected": {
+    "meds": [
+      {
+        "name": "azithromycin",
+        "strength_values": [
+          500
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": 5
+  }
+}

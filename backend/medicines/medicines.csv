@@ -1,0 +1,42 @@
+name,aliases,ingredients,strengths,class
+Paracetamol,,paracetamol,500;650,analgesic
+Dolo,,paracetamol,500;650,analgesic
+Crocin,,paracetamol,500;650,analgesic
+Calpol,,paracetamol,500;650,analgesic
+Ibuprofen,Brufen,ibuprofen,200;400;600,nsaid
+Combiflam,,ibuprofen;paracetamol,,nsaid
+Diclofenac,Voveran,diclofenac,50;75;100,nsaid
+Aceclofenac,Zerodol,aceclofenac,100,nsaid
+Zerodol P,,aceclofenac;paracetamol,,nsaid
+Aspirin,Ecosprin,aspirin,75;150,nsaid
+Amoxicillin,Mox,amoxicillin,250;500,penicillin
+Augmentin,,amoxicillin;clavulanic acid,375;625;1000,penicillin
+Azithromycin,Azithral;Azee,azithromycin,250;500,macrolide
+Clarithromycin,,clarithromycin,250;500,macrolide
+Cefixime,Taxim O,cefixime,100;200,cephalosporin
+Cefuroxime,,cefuroxime,250;500,cephalosporin
+Cephalexin,,cephalexin,250;500,cephalosporin
+Ciprofloxacin,Ciplox,ciprofloxacin,250;500,fluoroquinolone
+Levofloxacin,,levofloxacin,250;500;750,fluoroquinolone
+Ofloxacin,,ofloxacin,200;400,fluoroquinolone
+Doxycycline,,doxycycline,100,tetracycline
+Metronidazole,Flagyl;Metrogyl,metronidazole,200;400,nitroimidazole
+Cotrimoxazole,Septran;Bactrim,sulfamethoxazole;trimethoprim,,sulfonamide
+Cetirizine,Cetzine,cetirizine,5;10,antihistamine
+Levocetirizine,,levocetirizine,5,antihistamine
+Montelukast,,montelukast,4;5;10,leukotriene blocker
+Montair LC,,montelukast;levocetirizine,,antihistamine
+Pantoprazole,Pantocid;Pan,pantoprazole,20;40,ppi
+Omeprazole,Omez,omeprazole,20;40,ppi
+Rabeprazole,,rabeprazole,20,ppi
+Domperidone,Domstal,domperidone,10,antiemetic
+Ondansetron,Emeset,ondansetron,4;8,antiemetic
+Metformin,Glycomet,metformin,500;850;1000,biguanide
+Glimepiride,,glimepiride,1;2,sulfonylurea
+Amlodipine,,amlodipine,2.5;5;10,calcium channel blocker
+Telmisartan,Telma,telmisartan,20;40;80,arb
+Losartan,,losartan,25;50,arb
+Atorvastatin,Atorva,atorvastatin,10;20;40,statin
+Clopidogrel,,clopidogrel,75,antiplatelet
+Salbutamol,Asthalin,salbutamol,2;4,bronchodilator
+Prednisolone,Wysolone,prednisolone,5;10;20,corticosteroid

@@ -1,0 +1,223 @@
+import { useEffect, useRef, useState } from "react";
+import { checkPrescription } from "../../shared/apiClient";
+import type { ExtractResponse, Flag, SavedPrescription } from "../../shared/types";
+import PrintPrescription from "../printing/PrintPrescription";
+import SaveAsUsual from "../saved-prescriptions/SaveAsUsual";
+import Transcript from "../transcript/Transcript";
+import {
+  SECTIONS, editedKeys, flagKey, fromUsual, newMed, toDraft, toItems,
+  type Draft, type DraftMed,
+} from "./draft";
+import FlagList, { type FlagState } from "./FlagList";
+import MedicineCard from "./MedicineCard";
+
+type Props = {
+  result: ExtractResponse & { rx: NonNullable<ExtractResponse["rx"]> };
+  onSaveUsual: (usual: SavedPrescription) => void;
+  play?: (at: number[]) => void; // only when the text came from a recording
+};
+
+export default function PrescriptionEditor({ result, onSaveUsual, play }: Props) {
+  const { words, usual } = result;
+  const [draft, setDraft] = useState<Draft>(() => toDraft(result.rx, words, usual, result.assumed_dose));
+  const [leftOut, setLeftOut] = useState(usual?.left_out ?? []);
+  // Flags belong to one version of the draft. Printing waits until they match.
+  const [checked, setChecked] = useState<{ draft: Draft; flags: Flag[] }>({
+    draft,
+    flags: result.flags,
+  });
+  const [confirmed, setConfirmed] = useState<string[]>([]);
+  const [checkFailed, setCheckFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const nextId = useRef(result.rx.meds.length);
+
+  const upToDate = checked.draft === draft;
+
+  useEffect(() => {
+    if (upToDate) return;
+    let stale = false;
+    const timer = setTimeout(async () => {
+      try {
+        const { flags } = await checkPrescription(
+          words, draft, editedKeys(draft), usual?.age_range ?? null,
+          draft.meds.flatMap((med, index) => (med.assumedDose ? [index] : [])),
+        );
+        if (!stale) {
+          setChecked({ draft, flags });
+          setCheckFailed(false);
+        }
+      } catch {
+        if (!stale) setCheckFailed(true);
+      }
+    }, 300);
+    return () => {
+      stale = true;
+      clearTimeout(timer);
+    };
+  }, [draft, words, usual, upToDate, attempt]);
+
+  const codeFlags = checked.flags.map((flag) => ({
+    flag,
+    key: flagKey(checked.draft, flag),
+    id: flag.med_index === null ? null : (checked.draft.meds[flag.med_index]?.id ?? null),
+  }));
+  // Differences between the two readings. They stay until that field or line is changed.
+  const readingFlags = result.reading_flags.flatMap((flag) => {
+    const id = flag.med_index; // a medicine's id is its first position
+    const line = id === null ? draft : draft.meds.find((med) => med.id === id);
+    if (!line || line.touched?.includes(flag.field)) return [];
+    return [{ flag, key: `${id ?? "page"}|${flag.field}|two:${flag.message}`, id }];
+  });
+  const states: (FlagState & { id: number | null })[] = [...readingFlags, ...codeFlags]
+    .map((entry) => ({ ...entry, confirmed: confirmed.includes(entry.key) }))
+    .sort((a, b) => Number(a.flag.level !== "red") - Number(b.flag.level !== "red"));
+  const toFix = states.filter((s) => s.flag.level === "red" && !s.confirmed).length;
+  const ready = upToDate && toFix === 0;
+  const confirm = (key: string) => setConfirmed((keys) => [...keys, key]);
+  const forget = (prefix: string) =>
+    setConfirmed((keys) => keys.filter((key) => !key.startsWith(prefix)));
+
+  function changeMed(id: number, field: string, patch: Partial<DraftMed>) {
+    forget(`${id}|${field}|`); // a changed value has to be confirmed again
+    setDraft((d) => ({
+      ...d,
+      meds: d.meds.map((med) =>
+        med.id === id
+          ? {
+              ...med,
+              ...patch,
+              edited: [...new Set([...med.edited, field])],
+              touched: [...(med.touched ?? []), field],
+              assumedDose: med.assumedDose && field !== "dose",
+            }
+          : med,
+      ),
+    }));
+  }
+
+  function change(field: string, patch: Partial<Draft>) {
+    forget(`page|${field}|`);
+    setDraft((d) => ({
+      ...d,
+      ...patch,
+      edited: [...new Set([...d.edited, field])],
+      touched: [...(d.touched ?? []), field],
+    }));
+  }
+
+  return (
+    <>
+      <Transcript words={words} unused={result.unused_words} play={play} />
+
+      <section className="card">
+        <h2>Medicines</h2>
+        {draft.meds.length === 0 && <p className="hint">No medicines heard.</p>}
+        {draft.meds.map((med) => (
+          <MedicineCard
+            key={med.id}
+            med={med}
+            words={words}
+            flags={states.filter((s) => s.id === med.id)}
+            onChange={(field, patch) => changeMed(med.id, field, patch)}
+            onRemove={() => setDraft((d) => ({ ...d, meds: d.meds.filter((m) => m.id !== med.id) }))}
+            onConfirm={confirm}
+            play={play}
+          />
+        ))}
+        {leftOut.map((entry, index) => (
+          <p key={entry.med.usual_line_id} className="leftout">
+            <span>
+              Left out today: <s>{entry.med.name}</s>
+              {entry.origin.heard && ` (you said “${entry.origin.heard}”)`}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                const back = fromUsual(entry.med, entry.origin, nextId.current++);
+                setDraft((d) => ({ ...d, meds: [...d.meds, back] }));
+                setLeftOut((list) => list.filter((_, i) => i !== index));
+              }}
+            >
+              Add back
+            </button>
+          </p>
+        ))}
+        <button
+          type="button"
+          onClick={() => {
+            const added = newMed(nextId.current++);
+            setDraft((d) => ({ ...d, meds: [...d.meds, added] }));
+          }}
+        >
+          + Add medicine
+        </button>
+      </section>
+
+      <section className="card">
+        <h2>Visit notes</h2>
+        <FlagList flags={states.filter((s) => s.id === null)} onConfirm={confirm} />
+        <div className="fields">
+          <label className="field">
+            <span>Age (years)</span>
+            <input
+              type="number" min="0"
+              defaultValue={draft.patient_age_years ?? ""}
+              onChange={(e) =>
+                change("age", { patient_age_years: e.target.value ? Number(e.target.value) : null })
+              }
+            />
+          </label>
+          <label className="field">
+            <span>Follow up after (days)</span>
+            <input
+              type="number" min="1" step="1"
+              defaultValue={draft.follow_up_days ?? ""}
+              onChange={(e) =>
+                change("follow_up", {
+                  follow_up_days: e.target.value ? Math.round(Number(e.target.value)) : null,
+                })
+              }
+            />
+          </label>
+        </div>
+        <div className="notes">
+          {SECTIONS.map(([section, title]) => (
+            <label key={section} className="field">
+              <span>{title}</span>
+              <textarea
+                rows={2}
+                value={draft[section].map((item) => item.text).join("\n")}
+                onChange={(e) => change(section, { [section]: toItems(e.target.value) })}
+              />
+            </label>
+          ))}
+        </div>
+      </section>
+
+      <SaveAsUsual draft={draft} ready={ready} onSave={onSaveUsual} />
+
+      <div className="actionbar">
+        <div role="status">
+          {checkFailed && !upToDate ? (
+            <>
+              <strong>Could not check your changes.</strong>{" "}
+              <button type="button" onClick={() => setAttempt((n) => n + 1)}>Retry</button>
+            </>
+          ) : !upToDate ? (
+            "Checking…"
+          ) : toFix > 0 ? (
+            <strong className="bad">{toFix} red {toFix === 1 ? "item" : "items"} to fix</strong>
+          ) : (
+            <strong>No red items left</strong>
+          )}
+          <small>Allergies and duplicates are checked only for medicines in our small table.</small>
+        </div>
+        <button type="button" className="primary" disabled={!ready} onClick={() => window.print()}>
+          Approve &amp; print
+        </button>
+      </div>
+
+      <PrintPrescription draft={draft} ready={ready} />
+    </>
+  );
+}

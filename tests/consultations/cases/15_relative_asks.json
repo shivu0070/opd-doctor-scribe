@@ -1,0 +1,17 @@
+{
+  "text": "Beta bol raha hai injection laga do, azithromycin de do. Nahi, zarurat nahi hai. Cetirizine 10 ek goli raat ko teen din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "cetirizine",
+        "strength_values": [
+          10
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null
+  }
+}

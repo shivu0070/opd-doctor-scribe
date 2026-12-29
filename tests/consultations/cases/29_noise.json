@@ -1,0 +1,7 @@
+{
+  "text": "hmm umm haan haan theek theek hmm",
+  "expected": {
+    "meds": [],
+    "follow_up_days": null
+  }
+}

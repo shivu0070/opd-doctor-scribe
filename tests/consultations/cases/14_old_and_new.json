@@ -1,0 +1,26 @@
+{
+  "text": "Metformin 500 jo chal rahi hai wahi continue karo din mein do baar. Naya shuru karo Atorvastatin 10 ek goli raat ko ek mahina.",
+  "expected": {
+    "meds": [
+      {
+        "name": "metformin",
+        "strength_values": [
+          500
+        ],
+        "times_per_day": 2,
+        "action": "continue"
+      },
+      {
+        "name": "atorvastatin",
+        "strength_values": [
+          10
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 30,
+        "action": "start"
+      }
+    ],
+    "follow_up_days": null
+  }
+}

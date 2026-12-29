@@ -1,0 +1,17 @@
+{
+  "text": "Koi allergy nahi hai. Augmentin 625 ek goli din mein do baar paanch din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "augmentin",
+        "strength_values": [
+          625
+        ],
+        "dose_qty": 1,
+        "times_per_day": 2,
+        "duration_days": 5
+      }
+    ],
+    "follow_up_days": null
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "text": "Cefixime 200 one tablet twice a day for three days, make that five days.",
+  "expected": {
+    "meds": [
+      {
+        "name": "cefixime",
+        "strength_values": [
+          200
+        ],
+        "dose_qty": 1,
+        "times_per_day": 2,
+        "duration_days": 5
+      }
+    ],
+    "follow_up_days": null
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "text": "Hypertension. Amlodipine 5 mg one tablet once daily for thirty days. Check blood pressure weekly. Review after one month.",
+  "expected": {
+    "meds": [
+      {
+        "name": "amlodipine",
+        "strength_values": [
+          5
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 30
+      }
+    ],
+    "follow_up_days": 30
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "text": "Prednisolone 10 ek goli din mein do baar paanch din, phir aadhi goli teen din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "prednisolone",
+        "strength_values": [
+          10
+        ],
+        "dose_qty": 1,
+        "times_per_day": 2,
+        "duration_days": 5
+      }
+    ],
+    "follow_up_days": null
+  }
+}

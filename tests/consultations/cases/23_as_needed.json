@@ -1,0 +1,16 @@
+{
+  "text": "Ondansetron 4 ek goli ulti ho to, zarurat padne par.",
+  "expected": {
+    "meds": [
+      {
+        "name": "ondansetron",
+        "strength_values": [
+          4
+        ],
+        "dose_qty": 1,
+        "as_needed": true
+      }
+    ],
+    "follow_up_days": null
+  }
+}

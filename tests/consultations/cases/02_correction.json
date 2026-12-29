@@ -1,0 +1,17 @@
+{
+  "text": "Paracetamol 500, nahi, 650, din mein do baar, teen din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "paracetamol",
+        "action": "start",
+        "strength_values": [
+          650
+        ],
+        "times_per_day": 2,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "text": "Cetirizine 10, nahi nahi, Levocetirizine 5 ek goli raat ko paanch din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "levocetirizine",
+        "strength_values": [
+          5
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 5
+      }
+    ],
+    "follow_up_days": null
+  }
+}

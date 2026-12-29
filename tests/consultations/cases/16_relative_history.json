@@ -1,0 +1,17 @@
+{
+  "text": "Mummy bata rahi hain ghar pe Crocin di thi kal. Ab Paracetamol 500 ek goli din mein teen baar do din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "paracetamol",
+        "strength_values": [
+          500
+        ],
+        "dose_qty": 1,
+        "times_per_day": 3,
+        "duration_days": 2
+      }
+    ],
+    "follow_up_days": null
+  }
+}
