@@ -8,7 +8,10 @@ from backend.models.flags import Flag
 from backend.models.prescription import Med, Rx
 
 # A liquid measured in "ml" has no "one each time", so it is left blank.
-SOLID_UNITS = {None, "", "mg", "mcg", "µg", "g"}
+MILLIGRAM_UNITS = {"mg", "mgs", "milligram", "milligrams", "मिलीग्राम"}
+SOLID_UNITS = MILLIGRAM_UNITS | {
+    None, "", "mcg", "µg", "microgram", "micrograms", "g", "gm", "gram", "grams",
+}
 
 
 def can_assume(med: Med) -> bool:

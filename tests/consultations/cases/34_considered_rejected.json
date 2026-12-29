@@ -1,0 +1,24 @@
+{
+  "text": "I was thinking of amoxicillin but it looks viral, so no antibiotic. Just give paracetamol 650 one tablet thrice daily for three days and plenty of fluids.",
+  "expected": {
+    "meds": [
+      {
+        "name": "paracetamol",
+        "strength_values": [
+          650
+        ],
+        "dose_qty": 1,
+        "times_per_day": 3,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null,
+    "notes_have": [
+      "fluid"
+    ],
+    "allow_avoid": [
+      "amoxicillin",
+      "antibiotic"
+    ]
+  }
+}

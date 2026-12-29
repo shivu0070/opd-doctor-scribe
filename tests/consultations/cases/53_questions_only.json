@@ -1,0 +1,7 @@
+{
+  "text": "Aapne aaj subah Metformin li thi? Dolo 650 se aaram mila kya? Cetirizine se neend aati hai aapko? BP ke liye Amlodipine 5 roz le rahe ho na?",
+  "expected": {
+    "meds": [],
+    "follow_up_days": null
+  }
+}

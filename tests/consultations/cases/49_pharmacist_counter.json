@@ -1,0 +1,7 @@
+{
+  "text": "Bhaiya Azithral 500 ka ek patta de do, teen din wali. Stock mein Azee hai chalegi? Haan de do, aur Pan 40 bhi rakh do. Total ek sau assi hua.",
+  "expected": {
+    "meds": [],
+    "follow_up_days": null
+  }
+}

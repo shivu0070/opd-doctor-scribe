@@ -1,0 +1,20 @@
+{
+  "text": "haan haan wahi to main bol raha tha arre ruko zara phone hello baad mein karta hoon haan toh ORS aur zinc 20 ek goli roz chaudah din bas",
+  "expected": {
+    "meds": [
+      {
+        "name": "ors"
+      },
+      {
+        "name": "zinc",
+        "strength_values": [
+          20
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 14
+      }
+    ],
+    "follow_up_days": null
+  }
+}

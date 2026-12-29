@@ -1,0 +1,23 @@
+{
+  "text": "Telmisartan 40 roz ek goli. Sir woh purani wali bandh kar doon? Kaunsi, amlodipine? Haan. Haan amlodipine band kar do, pair mein soojan usi se hai. Sir sugar ki dawai? Woh chalne do jaisi chal rahi hai. Pandrah din baad BP check karwa ke aana.",
+  "expected": {
+    "meds": [
+      {
+        "name": "telmisartan",
+        "strength_values": [
+          40
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1
+      },
+      {
+        "name": "amlodipine",
+        "action": "stop"
+      }
+    ],
+    "follow_up_days": 15,
+    "allow_extra": [
+      "sugar"
+    ]
+  }
+}

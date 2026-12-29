@@ -1,0 +1,19 @@
+{
+  "text": "Gala kharab hai, Augmentin 625 subah shaam paanch din likh deta hoon. Doctor sahab mujhe penicillin se allergy hai. Accha, toh Augmentin cancel. Azithromycin 500 din mein ek baar teen din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "azithromycin",
+        "strength_values": [
+          500
+        ],
+        "times_per_day": 1,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null,
+    "allow_avoid": [
+      "augmentin"
+    ]
+  }
+}

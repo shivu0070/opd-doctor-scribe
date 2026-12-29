@@ -15,14 +15,24 @@ def same_medicine(a: Med, b: Med) -> bool:
     return overlaps(a.name_at, b.name_at) or a.name.strip().lower() == b.name.strip().lower()
 
 
+def other_script(first: Med, second: Med) -> bool:
+    """One name is in Latin letters, one is not, and both point at the same words."""
+    in_latin = [all(ord(c) < 0x250 for c in med.name) for med in (first, second)]
+    return in_latin[0] != in_latin[1] and overlaps(first.name_at, second.name_at)
+
+
 def values(med: Med) -> dict[str, tuple]:
     every = None if med.every_n_days == 1 else med.every_n_days
+    # "once a week" may also be read as 0.14 times a day; "every 7 days" says it all.
+    times = med.times_per_day
+    if every and times is not None and times <= 1:
+        times = None
     return {
         "name": (normalise(med.name),),
         "action": (med.action,),
         "strength": (tuple(sorted(med.strength_values)),),
         "dose": (med.dose_qty,),
-        "frequency": (med.times_per_day, every, med.as_needed),
+        "frequency": (times, every, med.as_needed),
         "duration": (med.duration_days,),
         "food": (med.food,),
     }
@@ -59,7 +69,12 @@ def compare_readings(first: Rx, second: Rx) -> tuple[list[Flag], list[int]]:
             continue
         unpaired.remove(match)
         mine, theirs = values(med), values(second.meds[match])
-        for field in mine:
+        # A stopped or avoided medicine has no schedule to disagree about.
+        both_stopped = {med.action, second.meds[match].action} <= {"stop", "avoid"}
+        for field in ("name", "action") if both_stopped else mine:
+            # The same spoken word written in Hindi letters is not a different name.
+            if field == "name" and other_script(med, second.meds[match]):
+                continue
             if mine[field] != theirs[field]:
                 message = f"The second reading has a different {field}: {show(theirs[field])}."
                 flags.append(red(message, field, index))

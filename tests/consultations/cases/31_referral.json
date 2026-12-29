@@ -1,0 +1,20 @@
+{
+  "text": "So what we will do is like we will refer the patient to the other branch but meanwhile you can do is keep him on the paracetamol tablet of 500 milligram, one tablet three times a day for 7 weeks. Okay.",
+  "expected": {
+    "meds": [
+      {
+        "name": "paracetamol",
+        "strength_values": [
+          500
+        ],
+        "dose_qty": 1,
+        "times_per_day": 3,
+        "duration_days": 49
+      }
+    ],
+    "follow_up_days": null,
+    "notes_have": [
+      "refer"
+    ]
+  }
+}

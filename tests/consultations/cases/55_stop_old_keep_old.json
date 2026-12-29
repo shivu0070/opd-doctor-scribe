@@ -1,0 +1,21 @@
+{
+  "text": "Glimepiride 2 jo aap le rahe the use aaj se bilkul band, sugar low ja rahi hai. Metformin 500 subah shaam khaane ke baad chalti rahegi.",
+  "expected": {
+    "meds": [
+      {
+        "name": "glimepiride",
+        "action": "stop"
+      },
+      {
+        "name": "metformin",
+        "strength_values": [
+          500
+        ],
+        "times_per_day": 2,
+        "action": "continue",
+        "food": "after"
+      }
+    ],
+    "follow_up_days": null
+  }
+}

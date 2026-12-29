@@ -1,0 +1,20 @@
+{
+  "text": "Paracetamol 650 chaar goli din mein chhe baar paanch din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "paracetamol",
+        "strength_values": [
+          650
+        ],
+        "dose_qty": 4,
+        "times_per_day": 6,
+        "duration_days": 5
+      }
+    ],
+    "follow_up_days": null,
+    "red": [
+      "dose"
+    ]
+  }
+}

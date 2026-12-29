@@ -32,7 +32,9 @@ async function send<T>(url: string, type: string, body: BodyInit): Promise<T> {
     method: "POST",
     headers: { "Content-Type": type },
     body,
-  }).catch(() => {
+    signal: AbortSignal.timeout(45_000),
+  }).catch((failure) => {
+    if (failure?.name === "TimeoutError") throw new Error("The server took too long. Try again.");
     throw new Error("Could not reach the server.");
   });
 
@@ -41,5 +43,7 @@ async function send<T>(url: string, type: string, body: BodyInit): Promise<T> {
     const detail = typeof body?.detail === "string" ? body.detail : `Request failed (${response.status}).`;
     throw new Error(detail);
   }
-  return response.json();
+  return response.json().catch(() => {
+    throw new Error("The server sent an unreadable reply. Try again.");
+  });
 }

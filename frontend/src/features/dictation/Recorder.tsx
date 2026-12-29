@@ -11,9 +11,10 @@ type Props = {
   busy: boolean;
   canAddMore: boolean;
   onHeard: (clip: Clip, addMore: boolean) => void;
+  onActive: (active: boolean) => void;
 };
 
-export default function Recorder({ busy, canAddMore, onHeard }: Props) {
+export default function Recorder({ busy, canAddMore, onHeard, onActive }: Props) {
   const [state, setState] = useState<"idle" | "starting" | "recording" | "transcribing">("idle");
   const [seconds, setSeconds] = useState(0);
   const [problem, setProblem] = useState("");
@@ -21,6 +22,8 @@ export default function Recorder({ busy, canAddMore, onHeard }: Props) {
   const recorder = useRef<MediaRecorder | null>(null);
   const report = useRef(onHeard);
   report.current = onHeard;
+
+  useEffect(() => onActive(state !== "idle"), [state, onActive]);
 
   useEffect(() => {
     if (state !== "recording") return;
@@ -101,7 +104,9 @@ export default function Recorder({ busy, canAddMore, onHeard }: Props) {
           )}
         </p>
       )}
-      <p className="hint">“Add more” reads everything again, so edit the draft after you finish.</p>
+      {canAddMore && (
+        <p className="hint">“Add more” reads everything again, so edit the draft after you finish.</p>
+      )}
     </div>
   );
 }

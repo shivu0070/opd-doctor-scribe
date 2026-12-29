@@ -1,0 +1,20 @@
+{
+  "text": "Mujhe Crocin se daane nikal aate hain. Theek hai. Bukhar ke liye Dolo 650 ek goli din mein teen baar teen din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "dolo",
+        "strength_values": [
+          650
+        ],
+        "dose_qty": 1,
+        "times_per_day": 3,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null,
+    "red": [
+      "allergy"
+    ]
+  }
+}

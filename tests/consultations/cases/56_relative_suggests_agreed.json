@@ -1,0 +1,18 @@
+{
+  "text": "Doctor sahab Papa raat bhar chheenkte hain, Cetirizine de dijiye na. Haan theek hai, Cetirizine 10 ek goli raat ko paanch din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "cetirizine",
+        "strength_values": [
+          10
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 5,
+        "action": "start"
+      }
+    ],
+    "follow_up_days": null
+  }
+}

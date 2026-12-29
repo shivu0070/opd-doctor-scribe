@@ -8,6 +8,7 @@ from backend.safety_checks.allergies_and_duplicates import check_allergies, chec
 from backend.safety_checks.evidence import check_evidence, med_values
 from backend.safety_checks.medicine_names import check_medicine_names
 from backend.safety_checks.required_fields import check_required_fields
+from backend.safety_checks.unusual_values import check_unusual_values
 from backend.safety_checks.usual_age import check_usual_age
 
 
@@ -21,6 +22,7 @@ def run_all_checks(
     assumed = assumed or []
     edited = edited | {f"{index}.dose" for index in assumed}  # there are no words to ask for
     flags = check_evidence(words, rx, edited) + check_required_fields(rx)
+    flags += check_unusual_values(rx)
     flags += check_usual_age(rx, age_range) + assumed_flags(assumed)
     flags += check_medicine_names(rx) + check_allergies(rx) + check_duplicates(rx)
     return sorted(flags, key=lambda flag: flag.level != "red")

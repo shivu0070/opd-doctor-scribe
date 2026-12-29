@@ -1,0 +1,24 @@
+{
+  "text": "accha accha toh azithromycin azithromycin paanch sau din mein ek ek baar teen din teen din aur dolo chhe sau pachaas bukhar ho toh ho toh ek goli",
+  "expected": {
+    "meds": [
+      {
+        "name": "azithro",
+        "strength_values": [
+          500
+        ],
+        "times_per_day": 1,
+        "duration_days": 3
+      },
+      {
+        "name": "dolo",
+        "strength_values": [
+          650
+        ],
+        "dose_qty": 1,
+        "as_needed": true
+      }
+    ],
+    "follow_up_days": null
+  }
+}

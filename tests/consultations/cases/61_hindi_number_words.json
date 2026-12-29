@@ -1,0 +1,26 @@
+{
+  "text": "Metformin paanch sau subah shaam khaane ke saath ek mahina aur Atorvastatin bees raat ko ek goli teen mahine",
+  "expected": {
+    "meds": [
+      {
+        "name": "metformin",
+        "strength_values": [
+          500
+        ],
+        "times_per_day": 2,
+        "duration_days": 30,
+        "food": "with"
+      },
+      {
+        "name": "atorvastatin",
+        "strength_values": [
+          20
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 90
+      }
+    ],
+    "follow_up_days": null
+  }
+}

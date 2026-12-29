@@ -2,7 +2,7 @@
 
 import csv
 import difflib
-import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -26,7 +26,9 @@ def split(text: str) -> tuple[str, ...]:
 
 def normalise(name: str) -> str:
     """"Tab. Dolo-650" and "dolo" are the same name."""
-    words = re.findall(r"[^\W\d_]+", name.lower())
+    # Letters and their vowel signs stay, so Devanagari names are not cut apart.
+    letters = "".join(c if unicodedata.category(c)[0] in "LM" else " " for c in name.lower())
+    words = letters.split()
     return " ".join(word for word in words if word not in FORM_WORDS)
 
 

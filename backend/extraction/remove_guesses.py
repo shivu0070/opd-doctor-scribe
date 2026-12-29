@@ -9,12 +9,15 @@ from backend.transcription.word_numbering import quote
 def remove_guessed_dose(words: list[str], med: Med) -> Med:
     """"two times a day" says how often, not how many to take.
 
-    A dose whose words all belong to the frequency, without the dose number in
-    them, was not said. A pattern like "1-0-1" holds the number, so it stays.
+    A dose whose words all belong to the frequency or the duration ("ek mahina"),
+    without the dose number as a digit in them, was not said. A pattern like "1-0-1" holds the number, so it stays.
     """
-    if med.dose_qty is None or quote(words, med.dose_at) is None or quote(words, med.freq_at) is None:
+    if med.dose_qty is None or quote(words, med.dose_at) is None:
         return med
-    inside = med.freq_at[0] <= med.dose_at[0] and med.dose_at[1] <= med.freq_at[1]
+    inside = any(
+        quote(words, at) is not None and at[0] <= med.dose_at[0] and med.dose_at[1] <= at[1]
+        for at in (med.freq_at, med.duration_at)
+    )
     digits = [float(d) for d in re.findall(r"\d+(?:\.\d+)?", quote(words, med.dose_at))]
     if not inside or med.dose_qty in digits:
         return med

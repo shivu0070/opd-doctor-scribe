@@ -1,0 +1,20 @@
+{
+  "text": "Inko Combiflam likh dijiye, ghar pe wahi lete hain. Nahi, Combiflam bilkul nahi lena, inka pet kharab hai. Sirf Pantoprazole 40 ek goli subah saat din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "pantoprazole",
+        "strength_values": [
+          40
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 7
+      }
+    ],
+    "follow_up_days": null,
+    "allow_avoid": [
+      "combiflam"
+    ]
+  }
+}

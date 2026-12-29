@@ -15,9 +15,10 @@ type Props = {
   result: ExtractResponse & { rx: NonNullable<ExtractResponse["rx"]> };
   onSaveUsual: (usual: SavedPrescription) => void;
   play?: (at: number[]) => void; // only when the text came from a recording
+  outdated: boolean; // the dictation box no longer matches this draft
 };
 
-export default function PrescriptionEditor({ result, onSaveUsual, play }: Props) {
+export default function PrescriptionEditor({ result, onSaveUsual, play, outdated }: Props) {
   const { words, usual } = result;
   const [draft, setDraft] = useState<Draft>(() => toDraft(result.rx, words, usual, result.assumed_dose));
   const [leftOut, setLeftOut] = useState(usual?.left_out ?? []);
@@ -29,6 +30,7 @@ export default function PrescriptionEditor({ result, onSaveUsual, play }: Props)
   const [confirmed, setConfirmed] = useState<string[]>([]);
   const [checkFailed, setCheckFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [removed, setRemoved] = useState<DraftMed[]>([]);
   const nextId = useRef(result.rx.meds.length);
 
   const upToDate = checked.draft === draft;
@@ -72,13 +74,13 @@ export default function PrescriptionEditor({ result, onSaveUsual, play }: Props)
     .map((entry) => ({ ...entry, confirmed: confirmed.includes(entry.key) }))
     .sort((a, b) => Number(a.flag.level !== "red") - Number(b.flag.level !== "red"));
   const toFix = states.filter((s) => s.flag.level === "red" && !s.confirmed).length;
-  const ready = upToDate && toFix === 0;
+  const ready = upToDate && toFix === 0 && !outdated;
   const confirm = (key: string) => setConfirmed((keys) => [...keys, key]);
   const forget = (prefix: string) =>
     setConfirmed((keys) => keys.filter((key) => !key.startsWith(prefix)));
 
   function changeMed(id: number, field: string, patch: Partial<DraftMed>) {
-    forget(`${id}|${field}|`); // a changed value has to be confirmed again
+    forget(`${id}|`); // a changed line has to be confirmed again
     setDraft((d) => ({
       ...d,
       meds: d.meds.map((med) =>
@@ -86,8 +88,9 @@ export default function PrescriptionEditor({ result, onSaveUsual, play }: Props)
           ? {
               ...med,
               ...patch,
-              edited: [...new Set([...med.edited, field])],
-              touched: [...(med.touched ?? []), field],
+              // Typing only a unit neither backs the number nor settles a doubt about it.
+              edited: field === "unit" ? med.edited : [...new Set([...med.edited, field])],
+              touched: field === "unit" ? med.touched : [...(med.touched ?? []), field],
               assumedDose: med.assumedDose && field !== "dose",
             }
           : med,
@@ -105,12 +108,15 @@ export default function PrescriptionEditor({ result, onSaveUsual, play }: Props)
     }));
   }
 
+  const allergies = draft.allergies.map((item) => item.text).filter((text) => text.trim());
+
   return (
     <>
       <Transcript words={words} unused={result.unused_words} play={play} />
 
       <section className="card">
         <h2>Medicines</h2>
+        {allergies.length > 0 && <p className="flag yellow">Allergy: {allergies.join(", ")}</p>}
         {draft.meds.length === 0 && <p className="hint">No medicines heard.</p>}
         {draft.meds.map((med) => (
           <MedicineCard
@@ -119,10 +125,27 @@ export default function PrescriptionEditor({ result, onSaveUsual, play }: Props)
             words={words}
             flags={states.filter((s) => s.id === med.id)}
             onChange={(field, patch) => changeMed(med.id, field, patch)}
-            onRemove={() => setDraft((d) => ({ ...d, meds: d.meds.filter((m) => m.id !== med.id) }))}
+            onRemove={() => {
+              setRemoved((list) => [...list, med]);
+              setDraft((d) => ({ ...d, meds: d.meds.filter((m) => m.id !== med.id) }));
+            }}
             onConfirm={confirm}
             play={play}
           />
+        ))}
+        {removed.map((med) => (
+          <p key={med.id} className="leftout">
+            <span>Removed: <s>{med.name || "medicine"}</s></span>
+            <button
+              type="button"
+              onClick={() => {
+                setRemoved((list) => list.filter((m) => m.id !== med.id));
+                setDraft((d) => ({ ...d, meds: [...d.meds, med] }));
+              }}
+            >
+              Undo
+            </button>
+          </p>
         ))}
         {leftOut.map((entry, index) => (
           <p key={entry.med.usual_line_id} className="leftout">
@@ -195,6 +218,8 @@ export default function PrescriptionEditor({ result, onSaveUsual, play }: Props)
       </section>
 
       <SaveAsUsual draft={draft} ready={ready} onSave={onSaveUsual} />
+
+      <p className="hint phone-only">Allergies and duplicates are checked only for medicines in our small table.</p>
 
       <div className="actionbar">
         <div role="status">

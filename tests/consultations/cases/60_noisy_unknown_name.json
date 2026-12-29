@@ -1,0 +1,28 @@
+{
+  "text": "umm cefpodoxime do sau subah shaam paanch din aur haan rantac ek sau pachaas khaali pet subah paanch din",
+  "expected": {
+    "meds": [
+      {
+        "name": "cefpodoxime",
+        "strength_values": [
+          200
+        ],
+        "times_per_day": 2,
+        "duration_days": 5
+      },
+      {
+        "name": "rantac",
+        "strength_values": [
+          150
+        ],
+        "times_per_day": 1,
+        "duration_days": 5,
+        "food": "before"
+      }
+    ],
+    "follow_up_days": null,
+    "red": [
+      "medicine"
+    ]
+  }
+}

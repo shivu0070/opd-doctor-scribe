@@ -58,7 +58,44 @@ def read_prescription(system_prompt: str, numbered_transcript: str, model: str) 
         },
         "response_format": {"type": "text", "mime_type": "application/json", "schema": rx_schema()},
     }
-    response = post_with_one_retry(body, key)
+    return read_with_retries(body, key)
+
+
+# Worth another attempt: the same request can succeed a moment later.
+RETRY_STATUSES = {500, 502, 503, 504}
+
+
+class TryAgain(LLMError):
+    """A failure that may not happen twice."""
+
+
+def read_with_retries(body: dict, key: str) -> Rx:
+    deadline = time.monotonic() + config.LLM_DEADLINE_SECONDS
+    for attempt in range(1, config.LLM_ATTEMPTS + 1):
+        timeout = min(config.LLM_TIMEOUT_SECONDS, deadline - time.monotonic())
+        try:
+            return read_once(body, key, timeout)
+        except TryAgain as error:
+            pause = attempt  # 1 s, then 2 s
+            # No new attempt unless it has a useful amount of time left.
+            if attempt == config.LLM_ATTEMPTS or deadline - time.monotonic() < pause + 3:
+                raise LLMError(str(error)) from error
+            print(f"{body['model']}: attempt {attempt} failed ({error}) Trying again.")
+            time.sleep(pause)
+
+
+def read_once(body: dict, key: str, timeout: float) -> Rx:
+    try:
+        response = httpx.post(
+            config.GEMINI_URL,
+            headers={"x-goog-api-key": key, "Api-Revision": "2026-05-20"},
+            json=body,
+            timeout=timeout,
+        )
+    except httpx.TimeoutException as error:
+        raise TryAgain("The AI service took too long.") from error
+    except httpx.HTTPError as error:
+        raise TryAgain("Could not reach the AI service.") from error
 
     if response.status_code != 200:
         message = ERROR_MESSAGES.get(
@@ -66,7 +103,7 @@ def read_prescription(system_prompt: str, numbered_transcript: str, model: str) 
         )
         # The reason goes to the server log. It does not contain the key.
         print(f"Gemini {response.status_code}: {response.text[:500]}")
-        raise LLMError(message)
+        raise (TryAgain if response.status_code in RETRY_STATUSES else LLMError)(message)
 
     try:
         reply = response.json()
@@ -79,31 +116,12 @@ def read_prescription(system_prompt: str, numbered_transcript: str, model: str) 
             if part["type"] == "text"
         )
     except (ValueError, KeyError, TypeError) as error:
-        raise LLMError("The AI reply was not understood.") from error
+        raise TryAgain("The AI reply was not understood.") from error
 
     if status != "completed" or not content:
-        raise LLMError(f"The AI gave no usable reply ({status}).")
+        raise TryAgain(f"The AI gave no usable reply ({status}).")
     try:
         return Rx.model_validate_json(content)
     except ValidationError as error:
         print(f"Gemini reply did not match the schema: {error.error_count()} errors")
-        raise LLMError("The AI reply was incomplete.") from error
-
-
-def post_with_one_retry(body: dict, key: str) -> httpx.Response:
-    """The free tier often answers 503 for a moment, so that is tried once more."""
-    try:
-        for attempt in (1, 2):
-            response = httpx.post(
-                config.GEMINI_URL,
-                headers={"x-goog-api-key": key, "Api-Revision": "2026-05-20"},
-                json=body,
-                timeout=config.LLM_TIMEOUT_SECONDS,
-            )
-            if response.status_code != 503 or attempt == 2:
-                return response
-            time.sleep(1)
-    except httpx.TimeoutException as error:
-        raise LLMError("The AI service took too long.") from error
-    except httpx.HTTPError as error:
-        raise LLMError("Could not reach the AI service.") from error
+        raise TryAgain("The AI reply was incomplete.") from error

@@ -3,13 +3,14 @@
 @media print {
   #root { display: none; }
   .print-sheet { display: block; color: #000; font-size: 11pt; }
-  :root { background: #fff; }
+  html:root { background: #fff; }
   @page { margin: 14mm; }
   .print-sheet header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; }
   .print-sheet h1 { margin: 0 0 2mm; font-size: 18pt; }
   .print-sheet table { width: 100%; border-collapse: collapse; margin: 4mm 0; }
   .print-sheet th, .print-sheet td { border: 1px solid #777; padding: 2mm; text-align: left; vertical-align: top; }
   .print-sheet tr { break-inside: avoid; }
+  .print-sheet td:nth-child(2), .print-sheet td:nth-child(4) { white-space: nowrap; }
   .print-sheet .signature { margin-top: 18mm; text-align: right; }
   .print-sheet footer { margin-top: 6mm; font-size: 8pt; text-align: center; }
 }

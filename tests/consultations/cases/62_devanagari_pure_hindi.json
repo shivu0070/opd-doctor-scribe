@@ -1,0 +1,27 @@
+{
+  "text": "आपको बुखार के लिए क्रोसिन पाँच सौ की एक गोली दिन में तीन बार खाने के बाद तीन दिन तक लेनी है। खाँसी के लिए लेवोसेटिरिज़िन पाँच रात को एक गोली पाँच दिन। पाँच दिन बाद दोबारा दिखाइए।",
+  "expected": {
+    "meds": [
+      {
+        "name": "crocin",
+        "strength_values": [
+          500
+        ],
+        "dose_qty": 1,
+        "times_per_day": 3,
+        "duration_days": 3,
+        "food": "after"
+      },
+      {
+        "name": "levocet",
+        "strength_values": [
+          5
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 5
+      }
+    ],
+    "follow_up_days": 5
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "text": "Haan boliye kya hua. Pet mein jalan hai do din se. Khaane ke baad ya pehle. Khaali pet zyada hoti hai ji. Ulti hui. Nahi ulti nahi hui. Theek hai Pantoprazole 40 ek goli subah khaali pet paanch din. Chai pee sakte hain. Chai kam kijiye. Theek hai doctor sahab.",
+  "expected": {
+    "meds": [
+      {
+        "name": "pantoprazole",
+        "strength_values": [
+          40
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 5,
+        "food": "before"
+      }
+    ],
+    "follow_up_days": null
+  }
+}

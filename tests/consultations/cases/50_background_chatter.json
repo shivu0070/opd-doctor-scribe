@@ -1,0 +1,7 @@
+{
+  "text": "Mummy bol rahi thi Pantoprazole le lo gas ke liye. Arre TV ki awaaz kam karo. Chintu ne homework kiya? Papa ki sugar wali Metformin khatam ho gayi hai, shaam ko le aana.",
+  "expected": {
+    "meds": [],
+    "follow_up_days": null
+  }
+}

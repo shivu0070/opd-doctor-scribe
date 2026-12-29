@@ -1,0 +1,7 @@
+{
+  "text": "Kal ka match dekha aapne, aakhri over mein chhakka maar diya. Haan yaar, main toh so gaya tha. Is weekend gaon ja rahe hain, gaadi ki service bhi karani hai.",
+  "expected": {
+    "meds": [],
+    "follow_up_days": null
+  }
+}

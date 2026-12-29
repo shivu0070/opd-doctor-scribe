@@ -55,7 +55,7 @@ def test_strength_must_match_spoken_digits():
 
 def test_digits_with_a_thousands_comma_match():
     words = ["Metformin", "1,000"]
-    line = med(strength_values=[1000], dose_at=[0, 0], freq_at=[0, 0], duration_at=[0, 0])
+    line = med(name="Metformin", strength_values=[1000], dose_at=[0, 0], freq_at=[0, 0], duration_at=[0, 0])
     assert check(line, words=words) == []
 
 

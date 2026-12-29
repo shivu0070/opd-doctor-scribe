@@ -1,0 +1,7 @@
+{
+  "text": "Doctor sahab abhi aaye nahi kya. Maine ghar pe Crocin 650 din mein do baar li thi teen din, ek Combiflam bhi kha li thi, bukhar phir bhi aa raha hai.",
+  "expected": {
+    "meds": [],
+    "follow_up_days": null
+  }
+}

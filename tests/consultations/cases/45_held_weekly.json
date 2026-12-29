@@ -1,0 +1,17 @@
+{
+  "text": "Vitamin D3 sixty thousand units, one sachet every week for eight weeks, with milk. Recheck after two months.",
+  "expected": {
+    "meds": [
+      {
+        "name": "vitamin d",
+        "strength_values": [
+          60000
+        ],
+        "dose_qty": 1,
+        "duration_days": 56,
+        "every_n_days": 7
+      }
+    ],
+    "follow_up_days": 60
+  }
+}

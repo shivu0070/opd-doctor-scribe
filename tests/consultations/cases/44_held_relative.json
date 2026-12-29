@@ -1,0 +1,17 @@
+{
+  "text": "Mummy keh rahi hai koi syrup likh do neend wala. Nahi, neend ki dawai bilkul nahi dunga. Bas ambroxol syrup paanch ml din mein teen baar, paanch din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "ambroxol",
+        "dose_qty": 5,
+        "times_per_day": 3,
+        "duration_days": 5
+      }
+    ],
+    "follow_up_days": null,
+    "red": [
+      "strength"
+    ]
+  }
+}

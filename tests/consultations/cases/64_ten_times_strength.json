@@ -1,0 +1,20 @@
+{
+  "text": "Dolo 6500 ek goli din mein teen baar teen din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "dolo",
+        "strength_values": [
+          6500
+        ],
+        "dose_qty": 1,
+        "times_per_day": 3,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null,
+    "red": [
+      "strength"
+    ]
+  }
+}

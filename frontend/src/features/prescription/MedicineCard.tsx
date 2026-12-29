@@ -20,8 +20,11 @@ export default function MedicineCard({ med, words, flags, onChange, onRemove, on
   const level = open.some((f) => f.flag.level === "red") ? "red" : open.length ? "yellow" : "";
 
   /** A labelled control, with the words it was taken from until the doctor changes it. */
-  function field(label: string, name: string, at: number[], control: ReactNode, wide = false) {
-    const bad = open.find((f) => f.flag.field === name);
+  // `second` is a box that shares a flag with the one before it, such as a unit.
+  function field(
+    label: string, name: string, at: number[], control: ReactNode, wide = false, second = false,
+  ) {
+    const bad = second ? undefined : open.find((f) => f.flag.field === name);
     const source = med.edited.includes(name) ? "" : said(words, at);
     const today = med.origin?.changed.includes(name);
     const classes = [wide && "wide", bad && `has-${bad.flag.level}`, today && "today"];
@@ -58,12 +61,13 @@ export default function MedicineCard({ med, words, flags, onChange, onRemove, on
   return (
     <article className={`med ${level}`}>
       <header>
-        <input
+        <textarea
+          rows={Math.max(1, Math.ceil(med.name.length / 28))}
           className="med-name"
           aria-label="Medicine name"
           placeholder="Medicine name"
           value={med.name}
-          onChange={(e) => onChange("name", { name: e.target.value })}
+          onChange={(e) => onChange("name", { name: e.target.value.replace(/\n/g, " ") })}
         />
         <select
           aria-label="Action"
@@ -92,8 +96,10 @@ export default function MedicineCard({ med, words, flags, onChange, onRemove, on
             inputMode="decimal"
             defaultValue={med.strength_values.join(" + ")}
             onChange={(e) => {
-              e.target.value = e.target.value.replace(/[^0-9.+ ]/g, "");
-              const values = e.target.value.split("+").map(Number).filter((v) => v > 0);
+              e.target.value = e.target.value.replace(/[^0-9.,+ ]/g, "");
+              // "1,000" is a thousand; "2,5" is two and a half.
+              const typed = e.target.value.replace(/,(?=\d{3}(\D|$))/g, "").replace(/,/g, ".");
+              const values = typed.split("+").map(Number).filter((v) => v > 0);
               onChange("strength", { strength_values: values });
             }}
           />)}
@@ -101,8 +107,8 @@ export default function MedicineCard({ med, words, flags, onChange, onRemove, on
           <input
             placeholder="mg"
             value={med.strength_unit ?? ""}
-            onChange={(e) => onChange("strength", { strength_unit: e.target.value || null })}
-          />)}
+            onChange={(e) => onChange("unit", { strength_unit: e.target.value || null })}
+          />, false, true)}
         {field("Dose each time", "dose", med.dose_at,
           <input
             type="number" min="0" step="0.5"
@@ -113,8 +119,8 @@ export default function MedicineCard({ med, words, flags, onChange, onRemove, on
           <input
             placeholder="tablet"
             value={med.dose_unit ?? ""}
-            onChange={(e) => onChange("dose", { dose_unit: e.target.value || null })}
-          />)}
+            onChange={(e) => onChange("unit", { dose_unit: e.target.value || null })}
+          />, false, true)}
         {field("Times a day", "frequency", med.freq_at,
           <input
             type="number" min="0" step="1"
@@ -126,7 +132,7 @@ export default function MedicineCard({ med, words, flags, onChange, onRemove, on
             type="number" min="1" step="1"
             defaultValue={med.every_n_days ?? ""}
             onChange={(e) => onChange("frequency", { every_n_days: toWhole(e.target.value) })}
-          />)}
+          />, false, true)}
         {field("Food", "food", med.food_at,
           <select
             value={med.food ?? ""}
@@ -144,7 +150,7 @@ export default function MedicineCard({ med, words, flags, onChange, onRemove, on
             onChange={(e) => onChange("duration", { duration_days: toWhole(e.target.value) })}
           />)}
         {field("Note (printed)", "note", med.other_at,
-          <input value={med.note} onChange={(e) => onChange("note", { note: e.target.value })} />, true)}
+          <input value={med.note} maxLength={300} onChange={(e) => onChange("note", { note: e.target.value })} />, true)}
       </div>
       <label className="check">
         <input

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Recorder, { type Clip } from "./features/dictation/Recorder";
 import TextInput from "./features/dictation/TextInput";
 import { joinWords, playSpan, playWhole } from "./features/dictation/audio";
@@ -12,6 +12,9 @@ export default function App() {
   const [result, setResult] = useState<ExtractResponse | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [recording, setRecording] = useState(false); // from the mic opening until the words are back
+  const latest = useRef(0); // only the newest request may change the screen
+  const draftColumn = useRef<HTMLDivElement>(null);
   const [usuals, setUsuals] = useState(loadUsuals);
   const reading = useRef(0); // gives each new draft a fresh editor
   const lastText = useRef("");
@@ -19,18 +22,21 @@ export default function App() {
   const [clips, setClips] = useState<Clip[]>([]);
 
   async function read(text: string, useUsualId: string | null = null, saved = usuals) {
+    const request = ++latest.current;
     lastText.current = text;
     setBusy(true);
     setError("");
     setResult(null);
     try {
       const response = await extractPrescription(text, saved, useUsualId);
+      if (request !== latest.current) return; // a newer dictation replaced this one
       reading.current += 1;
       setResult(response);
     } catch (failure) {
+      if (request !== latest.current) return;
       setError(failure instanceof Error ? failure.message : "Something went wrong.");
     } finally {
-      setBusy(false);
+      if (request === latest.current) setBusy(false);
     }
   }
 
@@ -43,16 +49,26 @@ export default function App() {
   // Times only fit the draft if its words are exactly the recorded ones.
   const fromAudio = clips.length > 0 && result?.words.join(" ") === recorded;
 
+  // On a phone the result is below the input, so bring it into view.
+  useEffect(() => {
+    if ((result || error) && window.matchMedia("(max-width: 59.99rem)").matches) {
+      draftColumn.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }, [result, error]);
+
+  // A draft made from other words must not be printed as if it were these.
+  const outdated = result !== null && text !== lastText.current;
+
   function heard(clip: Clip, addMore: boolean) {
     const next = addMore ? [...clips, clip] : [clip];
     const transcript = joinWords(next.flatMap((c) => c.words));
+    if (!transcript) {
+      setError("Nothing clinical heard. Try again or type.");
+      return;
+    }
     setClips(next);
     setText(transcript);
-    if (transcript) read(transcript);
-    else {
-      setResult(null);
-      setError("Nothing clinical heard. Try again or type.");
-    }
+    read(transcript);
   }
 
   const applied = result?.usual && usuals.find((u) => u.id === result.usual?.id);
@@ -65,11 +81,12 @@ export default function App() {
           <h1>OPD Doctor Scribe</h1>
           <p>Say what is different. Check. Print.</p>
         </div>
+        <p className="demo">Demo only. Do not enter real patient details.</p>
       </header>
       <main>
-        <p className="demo">Demo only. Do not enter real patient details.</p>
-        <TextInput text={text} setText={setText} busy={busy} onSubmit={(value) => read(value)}>
-          <Recorder busy={busy} canAddMore={clips.length > 0 && text === recorded} onHeard={heard} />
+        <div className="input-col">
+        <TextInput text={text} setText={setText} busy={busy} locked={recording} onSubmit={(value) => read(value)}>
+          <Recorder busy={busy} canAddMore={clips.length > 0 && text === recorded} onHeard={heard} onActive={setRecording} />
           {clips.length > 0 && text === recorded && (
             <div className="chips">
               {clips.map((clip, index) => (
@@ -85,6 +102,19 @@ export default function App() {
           onDelete={(id) => keep(usuals.filter((u) => u.id !== id))}
           onAddExample={() => keep([...usuals, EXAMPLE_USUAL])}
         />
+        </div>
+        <div className="draft-col" ref={draftColumn}>
+        {outdated && (
+          <p className="error" role="alert">
+            The dictation changed after this draft was made. Make the prescription again to print.
+          </p>
+        )}
+        {!result && !error && (
+          <div className="card empty" role="status">
+            <strong>{busy ? "Reading the dictation…" : "The prescription appears here"}</strong>
+            {busy ? "Two readings are being compared." : "Record, type or pick an example, then check the draft."}
+          </div>
+        )}
         {error && <p className="error" role="alert">{error}</p>}
         {result && !result.rx && <p className="card">Nothing clinical heard.</p>}
 
@@ -117,12 +147,14 @@ export default function App() {
           <PrescriptionEditor
             key={reading.current}
             result={{ ...result, rx: result.rx }}
+            outdated={outdated}
             play={fromAudio ? (at) => playSpan(clips, at) : undefined}
             onSaveUsual={(usual) =>
               keep([...usuals.filter((u) => u.name.toLowerCase() !== usual.name.toLowerCase()), usual])
             }
           />
         )}
+        </div>
       </main>
     </>
   );

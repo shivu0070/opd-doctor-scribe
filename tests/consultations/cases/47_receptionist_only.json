@@ -1,0 +1,7 @@
+{
+  "text": "Namaste ji, aapka token number bees hai. Doctor sahab ne kal aapko Dolo 650 likha tha na, parchi dubara chahiye? Fees paanch sau rupaye, UPI chalega. Agli appointment Monday subah gyarah baje.",
+  "expected": {
+    "meds": [],
+    "follow_up_days": null
+  }
+}

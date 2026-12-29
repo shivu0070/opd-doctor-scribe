@@ -1,0 +1,27 @@
+{
+  "text": "Okay so first get a CBC and a dengue test done today. Till the report comes take crocin 500 one tablet when there is fever, not more than three times a day. No painkillers like brufen. Come back tomorrow with the report.",
+  "expected": {
+    "meds": [
+      {
+        "name": "crocin",
+        "strength_values": [
+          500
+        ],
+        "dose_qty": 1,
+        "as_needed": true
+      },
+      {
+        "name": "brufen",
+        "action": "avoid"
+      }
+    ],
+    "follow_up_days": 1,
+    "tests_have": [
+      "cbc",
+      "dengue"
+    ],
+    "allow_avoid": [
+      "painkiller"
+    ]
+  }
+}

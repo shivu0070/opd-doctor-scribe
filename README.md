@@ -33,19 +33,24 @@ npm run dev
 Import the folder into Vercel and set `GEMINI_API_KEY` and `SARVAM_API_KEY` in the project's environment
 settings. There is no rate limit yet, so anyone with the link can use up the free limit.
 
-## Test results (28 December 2026)
+## Test results (29 December 2026)
 
-30 made-up typed consultations, one run after the fixes. The prompts were tuned
-on these same cases, so this is not a measure of how it does on new dictation.
-Voice is not covered.
+72 made-up typed consultations, one run. The prompts and checks were changed
+after earlier failures on many of these cases, so this is not a measure of how it
+does on new dictation.
 
 | Measure | Both readings | LLM 1 alone |
 |---|---|---|
-| Passed | 29 of 30 | 29 of 30 |
-| Invented medicine or dose | 1 | 1 |
-| Wrong value shown without a flag | 0 | 0 |
-| Planted problems missed | 0 | 0 |
-| Clean cases with a red flag | 2 of 24 | 1 of 24 |
+| Passed | 69 of 72 | 69 of 72 |
+| Invented medicine or dose | 2 | 0 |
+| Wrong value shown without a flag | 0 | 2 |
+| Planted problems missed | 1 | 1 |
+| Clean cases with a red flag | 8 of 60 | 3 of 60 |
 
-The failure: a medicine a relative asked for and the doctor refused is still listed
-as "avoid". With both readings it is red; with LLM 1 alone it is not flagged.
+With both readings, the three failures: a "continue" read as "start" (flagged red),
+two medicines from pharmacy counter talk with no doctor (flagged red), and one
+expected warning that was not raised.
+
+Voice was tried only with computer-generated speech. In noise, speech-to-text
+turned two medicine names into other real medicines, marked only yellow. Read the
+"Heard" text and play the audio back before approving.

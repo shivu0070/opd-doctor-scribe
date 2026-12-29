@@ -1,0 +1,20 @@
+{
+  "text": "Cetirizine 10, ek goli raat ko, paanch din. Uske alawa gargle karna hai. Accha suniye, cetirizine paanch nahi, teen din hi kaafi hai.",
+  "expected": {
+    "meds": [
+      {
+        "name": "cetirizine",
+        "strength_values": [
+          10
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null,
+    "notes_have": [
+      "gargle|garare|gargal"
+    ]
+  }
+}

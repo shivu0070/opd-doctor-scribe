@@ -1,0 +1,17 @@
+{
+  "text": "Ghutne mein dard hai, Combiflam ek goli subah shaam teen din. Waise doctor sahab mujhe Brufen se allergy hai, ek baar poora sharir laal ho gaya tha. Accha theek hai, aaram kijiye.",
+  "expected": {
+    "meds": [
+      {
+        "name": "combiflam",
+        "dose_qty": 1,
+        "times_per_day": 2,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null,
+    "red": [
+      "allergy"
+    ]
+  }
+}

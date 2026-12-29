@@ -6,10 +6,19 @@ const KEY = "doctor-scribe.usuals";
 export function loadUsuals(): SavedPrescription[] {
   try {
     const stored = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    return Array.isArray(stored) ? stored : [];
+    return Array.isArray(stored) ? stored.filter(isUsual) : [];
   } catch {
     return [];
   }
+}
+
+// A damaged entry is dropped, so it cannot blank the whole page.
+function isUsual(entry: SavedPrescription | null): boolean {
+  return (
+    typeof entry?.id === "string" &&
+    typeof entry.name === "string" &&
+    [entry.meds, entry.diagnosis, entry.tests, entry.advice].every(Array.isArray)
+  );
 }
 
 export function storeUsuals(usuals: SavedPrescription[]): boolean {

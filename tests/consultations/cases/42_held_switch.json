@@ -1,0 +1,22 @@
+{
+  "text": "Pehle jo ranitidine chal rahi thi woh rok do. Uski jagah omeprazole 20, ek capsule subah nashte se pehle, teen hafte. Chai coffee kam.",
+  "expected": {
+    "meds": [
+      {
+        "name": "ranitidine",
+        "action": "stop"
+      },
+      {
+        "name": "omeprazole",
+        "strength_values": [
+          20
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 21,
+        "food": "before"
+      }
+    ],
+    "follow_up_days": null
+  }
+}

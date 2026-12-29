@@ -1,0 +1,43 @@
+{
+  "text": "Pantoprazole 40 ek goli subah khaali pet chaudah din. Amoxicillin 500 din mein teen baar saat din. Montelukast 10 raat ko ek mahina. Vitamin D3 60000 ek sachet hafte mein ek baar aath hafte tak.",
+  "expected": {
+    "meds": [
+      {
+        "name": "pantoprazole",
+        "strength_values": [
+          40
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 14,
+        "food": "before"
+      },
+      {
+        "name": "amoxicillin",
+        "strength_values": [
+          500
+        ],
+        "times_per_day": 3,
+        "duration_days": 7
+      },
+      {
+        "name": "montelukast",
+        "strength_values": [
+          10
+        ],
+        "times_per_day": 1,
+        "duration_days": 30
+      },
+      {
+        "name": "vitamin d3",
+        "strength_values": [
+          60000
+        ],
+        "dose_qty": 1,
+        "duration_days": 56,
+        "every_n_days": 7
+      }
+    ],
+    "follow_up_days": null
+  }
+}

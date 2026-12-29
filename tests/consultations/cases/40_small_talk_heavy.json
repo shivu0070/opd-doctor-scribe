@@ -1,0 +1,14 @@
+{
+  "text": "Aaiye baithiye, ghar pe sab theek? Haan sir bas. Cricket dekha kal? Haan sir. Accha toh khaansi ab kaisi hai? Thodi hai sir. Theek hai, montair LC raat ko ek goli, das din. Aur bas. Namaste.",
+  "expected": {
+    "meds": [
+      {
+        "name": "montair",
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 10
+      }
+    ],
+    "follow_up_days": null
+  }
+}

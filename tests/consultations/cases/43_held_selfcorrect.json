@@ -1,0 +1,20 @@
+{
+  "text": "Levocetirizine 5, one tablet at night for, uh, seven days, no wait, make it ten days. Steam inhalation twice daily.",
+  "expected": {
+    "meds": [
+      {
+        "name": "levocetirizine",
+        "strength_values": [
+          5
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 10
+      }
+    ],
+    "follow_up_days": null,
+    "notes_have": [
+      "steam"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "text": "Hmm, Azithromycin doon ya Amoxicillin, soch raha hoon. Viral lag raha hai. Shayad baad mein Levocetirizine, dekhte hain. Pehle CBC karwa lijiye, report dekh ke decide karenge.",
+  "expected": {
+    "meds": [],
+    "follow_up_days": null,
+    "allow_avoid": [
+      "azithromycin",
+      "amoxicillin",
+      "antibiotic"
+    ],
+    "tests_have": [
+      "cbc"
+    ]
+  }
+}

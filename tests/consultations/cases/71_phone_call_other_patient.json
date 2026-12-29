@@ -1,0 +1,17 @@
+{
+  "text": "Ek minute. Hello Sharma ji, haan aap apni Telma 40 subah le lijiye, kal aa jaiye. Haan ji aap, sorry. Aapke liye Cetirizine 10 ek goli raat ko teen din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "cetirizine",
+        "strength_values": [
+          10
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null
+  }
+}

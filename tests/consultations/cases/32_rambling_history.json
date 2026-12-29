@@ -1,0 +1,17 @@
+{
+  "text": "Haan toh, um, patient pehle se metformin le raha tha, woh pichhle doctor ne diya tha, uska mujhe kuch nahi karna. Aaj ke liye, matlab, pantoprazole 40, ek goli, subah, khali pet, do hafte. Aur haan, woh, ek mahine baad aana.",
+  "expected": {
+    "meds": [
+      {
+        "name": "pantoprazole",
+        "strength_values": [
+          40
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 14
+      }
+    ],
+    "follow_up_days": 30
+  }
+}

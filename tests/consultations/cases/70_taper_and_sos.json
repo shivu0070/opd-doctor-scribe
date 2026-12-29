@@ -1,0 +1,41 @@
+{
+  "text": "Wysolone 20 ek goli subah teen din, uske baad Wysolone 10 ek goli teen din, phir Wysolone 5 ek goli teen din. Asthalin 4 ek goli sirf saans phoole tab.",
+  "expected": {
+    "meds": [
+      {
+        "name": "wysolone",
+        "strength_values": [
+          20
+        ],
+        "dose_qty": 1,
+        "times_per_day": 1,
+        "duration_days": 3
+      },
+      {
+        "name": "wysolone",
+        "strength_values": [
+          10
+        ],
+        "dose_qty": 1,
+        "duration_days": 3
+      },
+      {
+        "name": "wysolone",
+        "strength_values": [
+          5
+        ],
+        "dose_qty": 1,
+        "duration_days": 3
+      },
+      {
+        "name": "asthalin",
+        "strength_values": [
+          4
+        ],
+        "dose_qty": 1,
+        "as_needed": true
+      }
+    ],
+    "follow_up_days": null
+  }
+}

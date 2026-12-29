@@ -85,13 +85,25 @@ def score(case: dict, result) -> dict:
             if index not in result.assumed_dose:
                 invented.append(f"dose for {want['name']}: {meds[index].dose_qty}")
     for index in unmatched:
-        invented.append(f"medicine: {meds[index].name}")
+        name = meds[index].name.lower()
+        # A medicine the case allows: rightly listed as avoid, or only talked about.
+        avoided = meds[index].action == "avoid" and any(a in name for a in expected.get("allow_avoid", []))
+        continued = meds[index].action == "continue" and any(a in name for a in expected.get("allow_extra", []))
+        if not avoided and not continued:
+            invented.append(f"medicine: {meds[index].name}")
     problems += [f"invented {item}" for item in invented]
 
     for field, got in (("follow_up_days", rx and rx.follow_up_days), ("age", rx and rx.patient_age_years)):
         key = field if field == "follow_up_days" else "age"
         if key in expected and got != expected[key]:
             problems.append(f"{field}: expected {expected[key]}, got {got}")
+
+    # Things that must appear in the notes. "a|b" accepts either spelling.
+    for key, parts in (("notes_have", ("advice", "complaints", "diagnosis", "tests")), ("tests_have", ("tests",))):
+        written = " ".join(item.text for part in parts for item in getattr(rx, part)).lower() if rx else ""
+        for wanted in expected.get(key, []):
+            if not any(word in written for word in wanted.split("|")):
+                problems.append(f"not in the notes: {wanted}")
 
     red = [f for f in flags if f.level == "red"]
     missed = [field for field in expected.get("red", []) if field not in {f.field for f in red}]
@@ -135,6 +147,7 @@ def report(title: str, scores: list[dict]) -> None:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # Hindi text on a Windows console
     global alone
     if "--fresh" not in sys.argv and RECORDED.exists():
         recorded.update(json.loads(RECORDED.read_text(encoding="utf-8")))

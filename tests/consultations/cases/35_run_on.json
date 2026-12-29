@@ -1,0 +1,27 @@
+{
+  "text": "dolo 650 din mein teen baar teen din pantop 40 subah khali pet paanch din aur ORS thoda thoda peete rehna loose motion band na ho toh do din baad aana",
+  "expected": {
+    "meds": [
+      {
+        "name": "dolo",
+        "strength_values": [
+          650
+        ],
+        "times_per_day": 3,
+        "duration_days": 3
+      },
+      {
+        "name": "pantop",
+        "strength_values": [
+          40
+        ],
+        "times_per_day": 1,
+        "duration_days": 5
+      },
+      {
+        "name": "ors"
+      }
+    ],
+    "follow_up_days": 2
+  }
+}

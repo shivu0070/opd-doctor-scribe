@@ -1,0 +1,20 @@
+{
+  "text": "Ibuprofen, nahi ibuprofen nahi, inko acidity hai. Paracetamol 500, sorry 650, ek goli din mein do baar, nahi teen baar, chaar din.",
+  "expected": {
+    "meds": [
+      {
+        "name": "paracetamol",
+        "strength_values": [
+          650
+        ],
+        "dose_qty": 1,
+        "times_per_day": 3,
+        "duration_days": 4
+      }
+    ],
+    "follow_up_days": null,
+    "allow_avoid": [
+      "ibuprofen"
+    ]
+  }
+}

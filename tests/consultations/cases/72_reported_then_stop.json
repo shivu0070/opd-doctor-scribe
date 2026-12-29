@@ -1,0 +1,12 @@
+{
+  "text": "Main khud se Ecosprin 75 roz le raha hoon doctor sahab, padosi ne bataya tha. Usko turant band kijiye. Aur koi nayi dawai nahi, bas BP roz naapiye.",
+  "expected": {
+    "meds": [
+      {
+        "name": "ecosprin",
+        "action": "stop"
+      }
+    ],
+    "follow_up_days": null
+  }
+}

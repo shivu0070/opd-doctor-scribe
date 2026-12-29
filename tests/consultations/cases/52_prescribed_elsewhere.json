@@ -1,0 +1,16 @@
+{
+  "text": "Patient bata raha hai ki doosre doctor ne Augmentin 625 aur Combiflam di thi, teen din li, koi fayda nahi hua. Ab aap Azithromycin 500 din mein ek baar teen din lijiye.",
+  "expected": {
+    "meds": [
+      {
+        "name": "azithromycin",
+        "strength_values": [
+          500
+        ],
+        "times_per_day": 1,
+        "duration_days": 3
+      }
+    ],
+    "follow_up_days": null
+  }
+}

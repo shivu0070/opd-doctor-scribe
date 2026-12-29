@@ -1,0 +1,24 @@
+{
+  "text": "जो एस्पिरिन आप ले रहे हैं उसे बंद कर दीजिए। आइबुप्रोफेन बिल्कुल मत लेना। दर्द हो तो पैरासिटामोल छह सौ पचास की एक गोली ले लीजिए।",
+  "expected": {
+    "meds": [
+      {
+        "name": "aspirin",
+        "action": "stop"
+      },
+      {
+        "name": "ibuprofen",
+        "action": "avoid"
+      },
+      {
+        "name": "paracetamol",
+        "strength_values": [
+          650
+        ],
+        "dose_qty": 1,
+        "as_needed": true
+      }
+    ],
+    "follow_up_days": null
+  }
+}

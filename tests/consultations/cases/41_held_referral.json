@@ -1,0 +1,21 @@
+{
+  "text": "Sugar is high so I am sending you to an endocrinologist. Until you see them, start metformin 500 one tablet twice a day after food for one month. Cut down on sweets.",
+  "expected": {
+    "meds": [
+      {
+        "name": "metformin",
+        "strength_values": [
+          500
+        ],
+        "dose_qty": 1,
+        "times_per_day": 2,
+        "duration_days": 30,
+        "food": "after"
+      }
+    ],
+    "follow_up_days": null,
+    "notes_have": [
+      "endocrin"
+    ]
+  }
+}

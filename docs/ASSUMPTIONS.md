@@ -1,6 +1,6 @@
 # Assumptions and limits
 
-Written on 29 December 2026, when changes stopped.
+Written on 29 December 2026.
 
 ## Assumptions about the user
 
@@ -21,7 +21,8 @@ Written on 29 December 2026, when changes stopped.
 - **Medicine table:** 40 entries written from general knowledge. No doctor or pharmacist has reviewed it.
 - **Speech-to-text:** accuracy on Indian brand names and in a noisy clinic has not been measured. If it hears the
   wrong medicine, both readings will agree on the wrong one.
-- **Tests:** 30 made-up typed cases, and the prompts were tuned on them. Voice is not covered.
+- **Tests:** 72 made-up typed cases, and the prompts were tuned on many of them. Voice was tried only with
+  computer-generated speech, not real people or real accents.
 - **Phone:** layout checked in a 375 px wide emulated screen. Recording on a real Android phone or iPhone needs the
   live HTTPS link.
 

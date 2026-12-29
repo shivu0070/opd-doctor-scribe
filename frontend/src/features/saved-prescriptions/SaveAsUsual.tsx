@@ -58,12 +58,12 @@ function toUsual(draft: Draft, name: string, ageMin: number, ageMax: number): Sa
     meds: draft.meds.flatMap((med, index) =>
       med.action === "start" || med.action === "continue"
         ? [{
-            line_id: String(index + 1), name: med.name, action: med.action,
+            line_id: String(index + 1), name: med.name.slice(0, 100), action: med.action,
             strength_values: med.strength_values, strength_unit: med.strength_unit,
             dose_qty: med.dose_qty, dose_unit: med.dose_unit,
             times_per_day: med.times_per_day, every_n_days: med.every_n_days,
             as_needed: med.as_needed, food: med.food, duration_days: med.duration_days,
-            note: med.note,
+            note: med.note.slice(0, 300),
           }]
         : [],
     ),
