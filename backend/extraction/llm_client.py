@@ -53,7 +53,7 @@ def read_prescription(system_prompt: str, numbered_transcript: str, model: str) 
         # Do not keep the dictation as a stored interaction.
         "store": False,
         "generation_config": {
-            "thinking_level": config.STRONG_MODEL_THINKING,
+            "thinking_level": config.THINKING.get(model, "low"),
             "max_output_tokens": config.LLM_MAX_TOKENS,
         },
         "response_format": {"type": "text", "mime_type": "application/json", "schema": rx_schema()},
