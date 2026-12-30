@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Icon from "../../shared/Icon";
 import { said, type DraftMed } from "./draft";
 import FlagList, { type FlagState } from "./FlagList";
 
@@ -12,6 +13,9 @@ type Props = {
   play?: (at: number[]) => void;
 };
 
+// Flags about these are shown under their box. All others are listed above the boxes.
+const INLINE = ["strength", "dose", "frequency", "food", "duration", "note"];
+
 const toNumber = (text: string) => (text.trim() === "" ? null : Number(text));
 const toWhole = (text: string) => (text.trim() === "" ? null : Math.round(Number(text)));
 
@@ -24,17 +28,20 @@ export default function MedicineCard({ med, words, flags, onChange, onRemove, on
   function field(
     label: string, name: string, at: number[], control: ReactNode, wide = false, second = false,
   ) {
-    const bad = second ? undefined : open.find((f) => f.flag.field === name);
+    const mine = second ? [] : flags.filter((f) => f.flag.field === name);
+    const bad = mine.find((f) => !f.confirmed);
     const source = med.edited.includes(name) ? "" : said(words, at);
     const today = med.origin?.changed.includes(name);
     const classes = [wide && "wide", bad && `has-${bad.flag.level}`, today && "today"];
     return (
-      <label className={`field ${classes.filter(Boolean).join(" ")}`}>
-        <span>
-          {label}
-          {today && <b> · changed today</b>}
-        </span>
-        {control}
+      <div className={`field ${classes.filter(Boolean).join(" ")}`}>
+        <label>
+          <span>
+            {label}
+            {today && <b> · changed today</b>}
+          </span>
+          {control}
+        </label>
         {source && (
           <small>
             heard “{source}”
@@ -43,18 +50,15 @@ export default function MedicineCard({ med, words, flags, onChange, onRemove, on
                 type="button"
                 className="play"
                 aria-label={`Play what was heard for ${label}`}
-                // Inside a <label>, so stop the click from reaching the input.
-                onClick={(e) => {
-                  e.preventDefault();
-                  play(at);
-                }}
+                onClick={() => play(at)}
               >
-                ▶
+                <Icon name="play" />
               </button>
             )}
           </small>
         )}
-      </label>
+        <FlagList flags={mine} onConfirm={onConfirm} />
+      </div>
     );
   }
 
@@ -89,7 +93,7 @@ export default function MedicineCard({ med, words, flags, onChange, onRemove, on
           {med.origin.heard && ` you said “${med.origin.heard}”`}
         </p>
       )}
-      <FlagList flags={flags} onConfirm={onConfirm} />
+      <FlagList flags={flags.filter((f) => !INLINE.includes(f.flag.field))} onConfirm={onConfirm} />
       <div className="fields">
         {field("Strength", "strength", med.strength_at,
           <input

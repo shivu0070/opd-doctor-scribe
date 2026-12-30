@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Icon from "../../shared/Icon";
 import { checkPrescription } from "../../shared/apiClient";
 import type { ExtractResponse, Flag, SavedPrescription } from "../../shared/types";
 import PrintPrescription from "../printing/PrintPrescription";
@@ -11,14 +12,25 @@ import {
 import FlagList, { type FlagState } from "./FlagList";
 import MedicineCard from "./MedicineCard";
 
+const FIELD_NAMES: Record<string, string> = {
+  name: "Medicine name", strength: "Strength", dose: "Dose", frequency: "Frequency",
+  duration: "Days", food: "Food", allergy: "Allergy", duplicate: "Duplicate", reading: "Second reading", action: "Action", age: "Age", follow_up: "Follow up",
+};
+
+const NOTE_ICONS = {
+  complaints: "chat", vitals: "heart", diagnosis: "steth", allergies: "asterisk",
+  tests: "flask", advice: "list",
+} as const;
+
 type Props = {
   result: ExtractResponse & { rx: NonNullable<ExtractResponse["rx"]> };
   onSaveUsual: (usual: SavedPrescription) => void;
   play?: (at: number[]) => void; // only when the text came from a recording
   outdated: boolean; // the dictation box no longer matches this draft
+  banners: ReactNode;
 };
 
-export default function PrescriptionEditor({ result, onSaveUsual, play, outdated }: Props) {
+export default function PrescriptionEditor({ result, onSaveUsual, play, outdated, banners }: Props) {
   const { words, usual } = result;
   const [draft, setDraft] = useState<Draft>(() => toDraft(result.rx, words, usual, result.assumed_dose));
   const [leftOut, setLeftOut] = useState(usual?.left_out ?? []);
@@ -75,6 +87,9 @@ export default function PrescriptionEditor({ result, onSaveUsual, play, outdated
     .sort((a, b) => Number(a.flag.level !== "red") - Number(b.flag.level !== "red"));
   const toFix = states.filter((s) => s.flag.level === "red" && !s.confirmed).length;
   const ready = upToDate && toFix === 0 && !outdated;
+  const openFields = [
+    ...new Set(states.filter((s) => s.flag.level === "red" && !s.confirmed).map((s) => s.flag.field)),
+  ].map((field) => FIELD_NAMES[field] ?? field.replace(/_/g, " "));
   const confirm = (key: string) => setConfirmed((keys) => [...keys, key]);
   const forget = (prefix: string) =>
     setConfirmed((keys) => keys.filter((key) => !key.startsWith(prefix)));
@@ -112,10 +127,13 @@ export default function PrescriptionEditor({ result, onSaveUsual, play, outdated
 
   return (
     <>
-      <Transcript words={words} unused={result.unused_words} play={play} />
-
-      <section className="card">
-        <h2>Medicines</h2>
+      <section className="col rx" id="draft">
+        <div className="col-head">
+          <h2><Icon name="pill" /> Prescription</h2>
+          <p>Review and complete the prescription from your dictation.</p>
+        </div>
+        {banners}
+        <Transcript words={words} unused={result.unused_words} play={play} />
         {allergies.length > 0 && <p className="flag yellow">Allergy: {allergies.join(", ")}</p>}
         {draft.meds.length === 0 && <p className="hint">No medicines heard.</p>}
         {draft.meds.map((med) => (
@@ -167,21 +185,25 @@ export default function PrescriptionEditor({ result, onSaveUsual, play, outdated
         ))}
         <button
           type="button"
+          className="outline add"
           onClick={() => {
             const added = newMed(nextId.current++);
             setDraft((d) => ({ ...d, meds: [...d.meds, added] }));
           }}
         >
-          + Add medicine
+          <Icon name="plus" /> Add medicine
         </button>
       </section>
 
-      <section className="card">
-        <h2>Visit notes</h2>
+      <aside className="col notes">
+        <div className="col-head">
+          <h2><Icon name="notes" /> Visit notes</h2>
+          <p>Structured notes for this visit.</p>
+        </div>
         <FlagList flags={states.filter((s) => s.id === null)} onConfirm={confirm} />
-        <div className="fields">
+        <div className="pair">
           <label className="field">
-            <span>Age (years)</span>
+            <span><Icon name="calendar" /> Age (years)</span>
             <input
               type="number" min="0"
               defaultValue={draft.patient_age_years ?? ""}
@@ -191,7 +213,7 @@ export default function PrescriptionEditor({ result, onSaveUsual, play, outdated
             />
           </label>
           <label className="field">
-            <span>Follow up after (days)</span>
+            <span><Icon name="clock" /> Follow up (days)</span>
             <input
               type="number" min="1" step="1"
               defaultValue={draft.follow_up_days ?? ""}
@@ -203,44 +225,44 @@ export default function PrescriptionEditor({ result, onSaveUsual, play, outdated
             />
           </label>
         </div>
-        <div className="notes">
-          {SECTIONS.map(([section, title]) => (
-            <label key={section} className="field">
-              <span>{title}</span>
-              <textarea
-                rows={2}
-                value={draft[section].map((item) => item.text).join("\n")}
-                onChange={(e) => change(section, { [section]: toItems(e.target.value) })}
-              />
-            </label>
-          ))}
-        </div>
-      </section>
+        {SECTIONS.map(([section, title]) => (
+          <label key={section} className="field">
+            <span><Icon name={NOTE_ICONS[section]} /> {title}</span>
+            <textarea
+              rows={1}
+              value={draft[section].map((item) => item.text).join("\n")}
+              onChange={(e) => change(section, { [section]: toItems(e.target.value) })}
+            />
+          </label>
+        ))}
+      </aside>
 
-      <SaveAsUsual draft={draft} ready={ready} onSave={onSaveUsual} />
-
-      <p className="hint phone-only">Allergies and duplicates are checked only for medicines in our small table.</p>
-
-      <div className="actionbar">
-        <div role="status">
+      <footer className="actionbar">
+        <div className="status" role="status">
           {checkFailed && !upToDate ? (
             <>
-              <strong>Could not check your changes.</strong>{" "}
+              <strong>Could not check your changes.</strong>
               <button type="button" onClick={() => setAttempt((n) => n + 1)}>Retry</button>
             </>
           ) : !upToDate ? (
-            "Checking…"
+            <strong>Checking…</strong>
           ) : toFix > 0 ? (
-            <strong className="bad">{toFix} red {toFix === 1 ? "item" : "items"} to fix</strong>
+            <>
+              <strong className="bad">
+                <Icon name="warn" /> {toFix} {toFix === 1 ? "item" : "items"} to review
+              </strong>
+              <span className="required">Check: {openFields.join(", ")}</span>
+            </>
           ) : (
-            <strong>No red items left</strong>
+            <strong className="good">No red items left</strong>
           )}
           <small>Allergies and duplicates are checked only for medicines in our small table.</small>
         </div>
+        <SaveAsUsual draft={draft} ready={ready} onSave={onSaveUsual} />
         <button type="button" className="primary" disabled={!ready} onClick={() => window.print()}>
-          Approve &amp; print
+          <Icon name="print" /> Approve &amp; print
         </button>
-      </div>
+      </footer>
 
       <PrintPrescription draft={draft} ready={ready} />
     </>

@@ -19,8 +19,12 @@ export default function SaveAsUsual({ draft, ready, onSave }: Props) {
   const valid = name.trim() && ageMin !== "" && ageMax !== "" && Number(ageMin) <= Number(ageMax);
 
   return (
-    <details className="card">
-      <summary>Save as my usual (reuse it next time)</summary>
+    <>
+      <button type="button" className="outline" popoverTarget="save-usual">
+        Save as my usual
+      </button>
+      <div id="save-usual" popover="auto" className="sheet bottom">
+      <h2>Save as my usual</h2>
       <p className="hint">
         Saves medicines, diagnosis, tests, advice and follow-up. Patient details and stopped
         medicines are not saved. Using the same name replaces the old one.
@@ -42,7 +46,8 @@ export default function SaveAsUsual({ draft, ready, onSave }: Props) {
       </form>
       {!ready && <p className="hint">Fix the red items first.</p>}
       {saved && <p role="status">Saved “{saved}”.</p>}
-    </details>
+      </div>
+    </>
   );
 }
 

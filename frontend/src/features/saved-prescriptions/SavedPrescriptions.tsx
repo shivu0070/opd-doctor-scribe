@@ -8,8 +8,8 @@ type Props = {
 
 export default function SavedPrescriptions({ usuals, onDelete, onAddExample }: Props) {
   return (
-    <details className="card">
-      <summary>My usuals ({usuals.length})</summary>
+    <div id="usuals" popover="auto" className="sheet top">
+      <h2>My usuals ({usuals.length})</h2>
       {usuals.length === 0 && (
         <>
           <p className="hint">Make a prescription, then save it. Or try a made-up one.</p>
@@ -27,6 +27,6 @@ export default function SavedPrescriptions({ usuals, onDelete, onAddExample }: P
           </li>
         ))}
       </ul>
-    </details>
+    </div>
   );
 }

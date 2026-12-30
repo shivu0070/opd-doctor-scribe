@@ -3,7 +3,7 @@ type Props = { words: string[]; unused: number[]; play?: (at: number[]) => void 
 export default function Transcript({ words, unused, play }: Props) {
   const skipped = new Set(unused);
   return (
-    <section className="card">
+    <section className="heard-box">
       <h2>Heard</h2>
       <p className="heard">
         {words.map((word, index) => (

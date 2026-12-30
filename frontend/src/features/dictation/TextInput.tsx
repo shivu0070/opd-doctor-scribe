@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Icon from "../../shared/Icon";
 import { SAMPLE_CASES } from "./sampleCases";
 
 type Props = {
@@ -13,22 +14,26 @@ type Props = {
 export default function TextInput({ text, setText, busy, locked, onSubmit, children }: Props) {
 
   return (
-    <section className="card">
-      <h2>
-        <label htmlFor="dictation">Dictation</label>
-      </h2>
+    <section className="col dictate">
+      <div className="col-head">
+        <h2><Icon name="mic" /> Dictation</h2>
+        <p>Record or type a prescription, then generate it.</p>
+      </div>
       {children}
-      <textarea
-        id="dictation"
-        rows={4}
-        maxLength={6000}
-        readOnly={locked}
-        placeholder="Type or paste, for example: Dolo 650 din mein do baar, teen din."
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
+      <div className="transcript">
+        <label htmlFor="dictation">Transcript</label>
+        <textarea
+          id="dictation"
+          rows={3}
+          maxLength={6000}
+          readOnly={locked}
+          placeholder="Type or paste, for example: Dolo 650 din mein do baar, teen din."
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+        <Icon name="edit" />
+      </div>
       <div className="chips">
-        <span>Try:</span>
         {SAMPLE_CASES.map((sample) => (
           <button key={sample.label} type="button" className="chip" disabled={locked} onClick={() => setText(sample.text)}>
             {sample.label}
@@ -36,7 +41,7 @@ export default function TextInput({ text, setText, busy, locked, onSubmit, child
         ))}
       </div>
       <button className="primary block" disabled={busy || locked || !text.trim()} onClick={() => onSubmit(text)}>
-        {busy ? "Reading…" : "Make prescription"}
+        <Icon name="sparkle" /> {busy ? "Reading…" : "Generate prescription"}
       </button>
     </section>
   );
